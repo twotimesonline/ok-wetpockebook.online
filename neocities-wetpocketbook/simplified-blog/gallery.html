@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wetpocketblog | found pngs,jpegs,etc.</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+</head>
+<body>
+    <header class="header-top">
+        <a href="index.html" class="chancery-title">found pngs,jpegs,etc.</a>
+    </header>
+
+    <div class="container">
+        <nav>
+            <ul>
+                <li><a href="index.html">home</a></li>
+                <li><a href="gallery.html">found pngs,jpegs,etc.</a></li>
+                <li><a href="media.html">media i made</a></li>
+                <li><a href="journal.html">journal</a></li>
+                <li><a href="speak.html">speak:</a></li>
+            </ul>
+        </nav>
+
+        <p style="margin-bottom: 1rem; font-size: 0.8rem; text-align: center; color: #666;">(you can move these around with your finger or mouse)</p>
+
+        <main class="gallery-canvas" id="canvas">
+            <!-- Example Scattered Images -->
+            <div class="draggable-item" style="left: 10%; top: 15%;" data-x="0" data-y="0">
+                <img src="https://via.placeholder.com/200x150?text=found+item+1" alt="image 1">
+            </div>
+            <div class="draggable-item" style="left: 45%; top: 10%;" data-x="0" data-y="0">
+                <img src="https://via.placeholder.com/180x240?text=found+item+2" alt="image 2">
+            </div>
+            <div class="draggable-item" style="left: 20%; top: 50%;" data-x="0" data-y="0">
+                <img src="https://via.placeholder.com/220x180?text=found+item+3" alt="image 3">
+            </div>
+            <div class="draggable-item" style="left: 60%; top: 40%;" data-x="0" data-y="0">
+                <img src="https://via.placeholder.com/150x150?text=found+item+4" alt="image 4">
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Draggable logic for static HTML
+        interact('.draggable-item').draggable({
+            inertia: true,
+            listeners: {
+                move(event) {
+                    const target = event.target;
+                    const x = (parseFloat(target.getAttribute('data-x')) || 0) + event.dx;
+                    const y = (parseFloat(target.getAttribute('data-y')) || 0) + event.dy;
+
+                    target.style.transform = `translate(${x}px, ${y}px)`;
+                    target.setAttribute('data-x', x);
+                    target.setAttribute('data-y', y);
+                    target.style.zIndex = 1000; // Bring to front while moving
+                },
+                end(event) {
+                    // Optional: Keep them slightly elevated or reset
+                    event.target.style.zIndex = 100;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

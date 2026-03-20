@@ -1,0 +1,171 @@
+:root {
+    --blue-link: #0000EE;
+    --text-color: #000;
+    --bg-color: #fff;
+    --header-bg: #000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* Old Internet Typography */
+.header-top {
+    background: var(--header-bg);
+    padding: 2.5rem 1rem;
+    text-align: center;
+}
+
+.chancery-title {
+    font-family: "Apple Chancery", "Brush Script MT", cursive;
+    font-size: 3rem;
+    font-weight: normal;
+    display: inline-block;
+    transform: scaleY(1.3);
+    color: white;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+/* Classic Blue Links */
+a {
+    color: var(--blue-link);
+    text-decoration: underline;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Simple Navigation */
+nav {
+    margin-bottom: 3rem;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    font-size: 0.95rem;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Draggable Gallery */
+.gallery-canvas {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    background: #fdfdfd;
+    border: 1px solid #eee;
+    overflow: hidden; /* Keep images inside */
+    margin-top: 1rem;
+}
+
+.draggable-item {
+    position: absolute;
+    cursor: grab;
+    touch-action: none;
+    z-index: 10;
+}
+
+.draggable-item img {
+    max-width: 200px;
+    height: auto;
+    display: block;
+    border: 5px solid white;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+    pointer-events: none; /* Prevents image dragging ghosting */
+}
+
+/* Journal & Media Entries */
+.post {
+    margin-bottom: 4rem;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 2rem;
+}
+
+.post:last-child {
+    border-bottom: none;
+}
+
+.post-date {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+}
+
+.post-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Speak / Guestbook */
+.speak-box {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.speak-box textarea {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+}
+
+.message-list {
+    margin-top: 2rem;
+}
+
+.message {
+    padding: 1rem;
+    border-left: 3px solid #000;
+    margin-bottom: 1rem;
+    background: #fff;
+    font-size: 0.9rem;
+}
+
+/* Mobile Tweaks */
+@media (max-width: 600px) {
+    .chancery-title {
+        font-size: 2.2rem;
+    }
+    nav ul {
+        gap: 0.8rem;
+    }
+    .draggable-item img {
+        max-width: 140px;
+    }
+}
